@@ -19,3 +19,6 @@ Thêm một mục vào `giangVien` trong `content.js`.
 
 ## Deploy
 Vercel, Framework Preset: Other, không cần build command.
+
+## Ảnh trong giao diện mẫu
+Ảnh chụp lấy từ các theme mã nguồn mở của Automattic (the-shore, saison, kamala, jenn, lynx, exmoor, ron, bain-marie) và WooCommerce, theo giấy phép CC0 hoặc Unsplash. Giao diện, tên thương hiệu và số liệu là dữ liệu mẫu.

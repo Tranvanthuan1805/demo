@@ -13,11 +13,11 @@ window.NOI_DUNG = {
 
   /* SẢN PHẨM hiện ở hero. anh: ảnh dài thì tự cuộn. anhDT: ảnh bản điện thoại, bỏ trống nếu không có */
   hero: [
-    { ten: 'CRM và LMS', diaChi: 'CRM và LMS trung tâm ngoại ngữ', anh: 'assets/img/crm-lms.webp', anhDT: 'assets/img/crm-lms-dt.webp', ghiChu: 'Mẫu: quản lý tuyển sinh và lớp học' },
     { ten: 'Bất động sản', diaChi: 'Web bất động sản', anh: 'assets/img/bds.webp', anhDT: 'assets/img/bds-dt.webp', ghiChu: 'Mẫu: tìm nhà và đặt lịch xem' },
+    { ten: 'CRM và LMS', diaChi: 'CRM và LMS trung tâm ngoại ngữ', anh: 'assets/img/crm-lms.webp', anhDT: 'assets/img/crm-lms-dt.webp', ghiChu: 'Mẫu: quản lý tuyển sinh và lớp học' },
+    { ten: 'Du lịch', diaChi: 'Web tour du lịch', anh: 'assets/img/du-lich.webp', anhDT: 'assets/img/du-lich-dt.webp', ghiChu: 'Mẫu: chọn tour và lịch trình' },
     { ten: 'Tự động hóa', diaChi: 'Workflow tự động hóa công việc', anh: 'assets/img/tu-dong-hoa.webp', anhDT: 'assets/img/tu-dong-hoa-dt.webp', ghiChu: 'Mẫu: từ đăng ký đến nhắc lịch' },
     { ten: 'Đặt lịch spa', diaChi: 'Web đặt lịch spa', anh: 'assets/img/spa.webp', anhDT: 'assets/img/spa-dt.webp', ghiChu: 'Mẫu: chọn dịch vụ, chọn giờ' },
-    { ten: 'Du lịch', diaChi: 'Web tour du lịch', anh: 'assets/img/du-lich.webp', anhDT: 'assets/img/du-lich-dt.webp', ghiChu: 'Mẫu: chọn tour và lịch trình' },
   ],
 
   /* CÔNG NGHỆ chạy ngang dưới hero */
@@ -130,6 +130,11 @@ window.NOI_DUNG = {
   */
   duAn: [
     {
+      ten: 'Tour du lịch', nhom: 'mau', nguoiLam: 'Bạn luyện: trang nội dung, đặt chỗ, SEO',
+      anh: 'assets/img/du-lich.webp',
+      moTa: 'Giới thiệu tour, xem lịch trình từng ngày và đặt chỗ.',
+    },
+    {
       ten: 'CRM và LMS cho trung tâm ngoại ngữ', nhom: 'mau', nguoiLam: 'Bạn luyện: phân quyền, database, AI chấm bài',
       anh: 'assets/img/crm-lms.webp',
       moTa: 'Theo dõi khách từ lúc hỏi đến khi ghi danh, rồi quản lý lớp, bài tập và tiến độ học viên.',
@@ -143,11 +148,6 @@ window.NOI_DUNG = {
       ten: 'Đặt lịch spa', nhom: 'mau', nguoiLam: 'Bạn luyện: lịch hẹn, email tự động',
       anh: 'assets/img/spa.webp',
       moTa: 'Khách chọn dịch vụ, chọn giờ trống và nhận nhắc lịch.',
-    },
-    {
-      ten: 'Tour du lịch', nhom: 'mau', nguoiLam: 'Bạn luyện: trang nội dung, đặt chỗ, SEO',
-      anh: 'assets/img/du-lich.webp',
-      moTa: 'Giới thiệu tour, xem lịch trình từng ngày và đặt chỗ.',
     },
     {
       ten: 'Gọi món nhà hàng', nhom: 'mau', nguoiLam: 'Bạn luyện: giỏ hàng, cập nhật realtime',
