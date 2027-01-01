@@ -29,7 +29,7 @@
       </div>
     </details>`).join('');
 
-  const NHOM = { mentor: 'Mentor', 'hoc-vien': 'Học viên', 'lam-chung': 'Học viên và mentor' };
+  const NHOM = { mau: 'Dự án mẫu', mentor: 'Mentor', 'hoc-vien': 'Học viên', 'lam-chung': 'Học viên và mentor' };
   function veDuAn(nhom) {
     const ds = D.duAn.filter((p) => !nhom || p.nhom === nhom);
     $('#works').innerHTML = ds.map((p, i) => `

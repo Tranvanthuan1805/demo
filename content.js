@@ -13,11 +13,11 @@ window.NOI_DUNG = {
 
   /* SẢN PHẨM hiện ở hero. anh: ảnh dài thì tự cuộn. anhDT: ảnh bản điện thoại, bỏ trống nếu không có */
   hero: [
-    { ten: 'SmartHomework', diaChi: 'smarthomework.com.vn', anh: 'assets/img/smarthomework-dai.webp', anhDT: 'assets/img/smarthomework-dt.webp', ghiChu: 'Gần 10.000 học sinh đang dùng' },
-    { ten: 'CRM và LMS', diaChi: 'CRM và LMS trung tâm ngoại ngữ', anh: 'assets/img/crm-lms.webp', anhDT: 'assets/img/crm-lms-dt.webp', ghiChu: 'Quản lý tuyển sinh và lớp học (ảnh minh họa)' },
-    { ten: 'Tự động hóa', diaChi: 'Workflow tự động hóa công việc', anh: 'assets/img/tu-dong-hoa.webp', anhDT: 'assets/img/tu-dong-hoa-dt.webp', ghiChu: 'Từ đăng ký đến nhắc lịch (ảnh minh họa)' },
-    { ten: 'EzLuyenThi', diaChi: 'ezluyenthi.id.vn', anh: 'assets/img/ezluyenthi-dai.webp', anhDT: 'assets/img/ezluyenthi-dt.webp', ghiChu: 'Giải Nhất Web Design Innovation 2026' },
-    { ten: 'The IELTS Dictionary', diaChi: 'The IELTS Dictionary', anh: 'assets/img/tid.webp', ghiChu: 'Hơn 200.000 người dùng' },
+    { ten: 'CRM và LMS', diaChi: 'CRM và LMS trung tâm ngoại ngữ', anh: 'assets/img/crm-lms.webp', anhDT: 'assets/img/crm-lms-dt.webp', ghiChu: 'Mẫu: quản lý tuyển sinh và lớp học' },
+    { ten: 'Bất động sản', diaChi: 'Web bất động sản', anh: 'assets/img/bds.webp', anhDT: 'assets/img/bds-dt.webp', ghiChu: 'Mẫu: tìm nhà và đặt lịch xem' },
+    { ten: 'Tự động hóa', diaChi: 'Workflow tự động hóa công việc', anh: 'assets/img/tu-dong-hoa.webp', anhDT: 'assets/img/tu-dong-hoa-dt.webp', ghiChu: 'Mẫu: từ đăng ký đến nhắc lịch' },
+    { ten: 'Đặt lịch spa', diaChi: 'Web đặt lịch spa', anh: 'assets/img/spa.webp', anhDT: 'assets/img/spa-dt.webp', ghiChu: 'Mẫu: chọn dịch vụ, chọn giờ' },
+    { ten: 'Du lịch', diaChi: 'Web tour du lịch', anh: 'assets/img/du-lich.webp', anhDT: 'assets/img/du-lich-dt.webp', ghiChu: 'Mẫu: chọn tour và lịch trình' },
   ],
 
   /* CÔNG NGHỆ chạy ngang dưới hero */
@@ -123,33 +123,46 @@ window.NOI_DUNG = {
   ],
 
   /* DỰ ÁN
-     nhom: 'mentor' | 'hoc-vien' | 'lam-chung'
+     nhom: 'mau' (giao diện mẫu) | 'mentor' | 'hoc-vien' | 'lam-chung'
      Khi có từ 2 nhóm trở lên, trang tự hiện nút lọc. Mẫu để thêm dự án học viên:
      { ten: 'Tên app', nhom: 'hoc-vien', nguoiLam: 'Tên học viên', anh: 'assets/img/ten-anh.webp',
-       moTa: 'Một câu nói app làm gì.', link: 'https://...' },
+       moTa: 'Một câu nói app làm gì.' },
   */
   duAn: [
     {
-      ten: 'SmartHomework', nhom: 'mentor', nguoiLam: 'Mentor Thuần: lập trình chính, BA, PM',
-      anh: 'assets/img/smarthomework.webp',
-      moTa: 'Nền tảng giao bài và luyện nói tiếng Anh với AI. Gần 100 lớp và gần 10.000 học sinh đang dùng.',
-      link: 'https://smarthomework.com.vn/',
+      ten: 'CRM và LMS cho trung tâm ngoại ngữ', nhom: 'mau', nguoiLam: 'Bạn luyện: phân quyền, database, AI chấm bài',
+      anh: 'assets/img/crm-lms.webp',
+      moTa: 'Theo dõi khách từ lúc hỏi đến khi ghi danh, rồi quản lý lớp, bài tập và tiến độ học viên.',
     },
     {
-      ten: 'The IELTS Dictionary', nhom: 'mentor', nguoiLam: 'Mentor Thuần: BA, PM',
-      anh: 'assets/img/tid.webp',
-      moTa: 'Nền tảng luyện thi IELTS tại Hà Nội với hơn 200.000 người dùng.',
+      ten: 'Web bất động sản', nhom: 'mau', nguoiLam: 'Bạn luyện: tìm kiếm, bộ lọc, tải ảnh',
+      anh: 'assets/img/bds.webp',
+      moTa: 'Tìm nhà theo khu vực, khoảng giá và đặt lịch xem.',
     },
     {
-      ten: 'EzLuyenThi', nhom: 'mentor', nguoiLam: 'Mentor Thuần: BA, PM, full-stack',
-      anh: 'assets/img/ezluyenthi.webp',
-      moTa: 'Giải Nhất Web Design Innovation 2026. Khởi đầu là web luyện thi THPT, nay là nền tảng luyện TOEIC.',
-      link: 'https://ezluyenthi.id.vn/',
+      ten: 'Đặt lịch spa', nhom: 'mau', nguoiLam: 'Bạn luyện: lịch hẹn, email tự động',
+      anh: 'assets/img/spa.webp',
+      moTa: 'Khách chọn dịch vụ, chọn giờ trống và nhận nhắc lịch.',
     },
     {
-      ten: 'VITEC', nhom: 'mentor', nguoiLam: 'Mentor Thuần: sáng lập dự án',
-      anh: 'assets/img/vitec.webp',
-      moTa: 'Sàn sản phẩm số cho ngành CNTT, đang trong giai đoạn xây dựng.',
+      ten: 'Tour du lịch', nhom: 'mau', nguoiLam: 'Bạn luyện: trang nội dung, đặt chỗ, SEO',
+      anh: 'assets/img/du-lich.webp',
+      moTa: 'Giới thiệu tour, xem lịch trình từng ngày và đặt chỗ.',
+    },
+    {
+      ten: 'Gọi món nhà hàng', nhom: 'mau', nguoiLam: 'Bạn luyện: giỏ hàng, cập nhật realtime',
+      anh: 'assets/img/nha-hang.webp',
+      moTa: 'Xem thực đơn, gọi món và theo dõi bếp đang làm tới đâu.',
+    },
+    {
+      ten: 'Cửa hàng nội thất', nhom: 'mau', nguoiLam: 'Bạn luyện: biến thể sản phẩm, thanh toán',
+      anh: 'assets/img/noi-that.webp',
+      moTa: 'Bán hàng online, chọn màu, chọn chất liệu cho từng món.',
+    },
+    {
+      ten: 'Tự động hóa công việc', nhom: 'mau', nguoiLam: 'Bạn luyện: workflow, webhook, AI phân loại',
+      anh: 'assets/img/tu-dong-hoa.webp',
+      moTa: 'Khách điền form, hệ thống tự phân loại, nhắn tin và báo cáo.',
     },
   ],
 
@@ -166,12 +179,14 @@ window.NOI_DUNG = {
       thanhTich: [
         'Giải Nhất Web Design Innovation 2026, vượt hơn 80 đội tại Đà Nẵng',
         'Hơn 30 dự án phần mềm đã bàn giao',
+        'Lập trình chính một nền tảng học tiếng Anh có gần 10.000 học sinh đang dùng',
+        'BA và PM của một nền tảng luyện thi IELTS có hơn 200.000 người dùng',
         'Sáng lập cộng đồng Thuần Lại Lập Trình với hơn 1.000 thành viên',
         'Chủ kênh YouTube AIX về AI, coding và công nghệ',
       ],
       anhPhu: [
         ['assets/img/award.webp', 'Giải Nhất Web Design Innovation 2026'],
-        ['assets/img/ez-pitch.webp', 'Thuần thuyết trình sản phẩm EzLuyenThi'],
+        ['assets/img/thuyet-trinh.webp', 'Thuần thuyết trình sản phẩm trên sân khấu'],
       ],
       lienKet: [
         ['GitHub', 'https://github.com/Tranvanthuan1805'],
