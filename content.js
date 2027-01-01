@@ -11,9 +11,11 @@ window.NOI_DUNG = {
   /* Chữ lớn ở mục Học phí. Muốn công khai giá thì thay bằng số, ví dụ '5.000.000đ' */
   hocPhi: 'Liên hệ để được tư vấn',
 
-  /* WEB THẬT hiện ở hero. anh: ảnh dài thì tự cuộn. anhDT: ảnh bản điện thoại, bỏ trống nếu không có */
+  /* SẢN PHẨM hiện ở hero. anh: ảnh dài thì tự cuộn. anhDT: ảnh bản điện thoại, bỏ trống nếu không có */
   hero: [
     { ten: 'SmartHomework', diaChi: 'smarthomework.com.vn', anh: 'assets/img/smarthomework-dai.webp', anhDT: 'assets/img/smarthomework-dt.webp', ghiChu: 'Gần 10.000 học sinh đang dùng' },
+    { ten: 'CRM và LMS', diaChi: 'CRM và LMS trung tâm ngoại ngữ', anh: 'assets/img/crm-lms.webp', anhDT: 'assets/img/crm-lms-dt.webp', ghiChu: 'Quản lý tuyển sinh và lớp học (ảnh minh họa)' },
+    { ten: 'Tự động hóa', diaChi: 'Workflow tự động hóa công việc', anh: 'assets/img/tu-dong-hoa.webp', anhDT: 'assets/img/tu-dong-hoa-dt.webp', ghiChu: 'Từ đăng ký đến nhắc lịch (ảnh minh họa)' },
     { ten: 'EzLuyenThi', diaChi: 'ezluyenthi.id.vn', anh: 'assets/img/ezluyenthi-dai.webp', anhDT: 'assets/img/ezluyenthi-dt.webp', ghiChu: 'Giải Nhất Web Design Innovation 2026' },
     { ten: 'The IELTS Dictionary', diaChi: 'The IELTS Dictionary', anh: 'assets/img/tid.webp', ghiChu: 'Hơn 200.000 người dùng' },
   ],

@@ -43,11 +43,12 @@
   const canh = $('#scene'), win = $$('.win'), dt = $$('.dt'), vach = $$('#tabs i b'), n = win.length;
   const GOC = { x: 0, y: 0, rotationY: -9, rotationX: 3, transformOrigin: '50% 60%' };
   const VI_TRI = [
-    { xPercent: 0, yPercent: 0, z: 0, filter: 'brightness(1)', ...GOC },
-    { xPercent: 5, yPercent: -15, z: -190, filter: 'brightness(0.62)', ...GOC },
-    { xPercent: 10, yPercent: -31, z: -380, filter: 'brightness(0.36)', ...GOC },
+    { autoAlpha: 1, xPercent: 0, yPercent: 0, z: 0, filter: 'brightness(1)', ...GOC },
+    { autoAlpha: 1, xPercent: 5, yPercent: -15, z: -190, filter: 'brightness(0.62)', ...GOC },
+    { autoAlpha: 1, xPercent: 10, yPercent: -31, z: -380, filter: 'brightness(0.36)', ...GOC },
+    { autoAlpha: 0, xPercent: 15, yPercent: -46, z: -570, filter: 'brightness(0.2)', ...GOC },
   ];
-  const cho = (i, k) => Math.min((i - k + n) % n, 2);
+  const cho = (i, k) => Math.min((i - k + n) % n, 3);
   let nay = 0, luot, tuChay = true;
 
   // Trang đang ở trước: cuộn xuống rồi về, thanh thời gian chạy, hết giờ thì sang web kế tiếp
@@ -75,16 +76,16 @@
     window.chonWeb(k);
     gsap.set(dt, { visibility: 'inherit' });
     dt.forEach((d, i) => { if (i !== cu) gsap.set(d, { autoAlpha: 0 }); });
-    if (dung) { win.forEach((w, i) => gsap.set(w, { ...VI_TRI[cho(i, k)], autoAlpha: 1, zIndex: 3 - cho(i, k) })); gsap.set(dt[cu], { autoAlpha: 0 }); gsap.set(dt[k], { ...GOC, z: 90, yPercent: 0, autoAlpha: 1 }); gsap.set(vach[k], { scaleX: 1 }); return; }
+    if (dung) { win.forEach((w, i) => gsap.set(w, { ...VI_TRI[cho(i, k)], zIndex: 3 - cho(i, k) })); gsap.set(dt[cu], { autoAlpha: 0 }); gsap.set(dt[k], { ...GOC, z: 90, yPercent: 0, autoAlpha: 1 }); gsap.set(vach[k], { scaleX: 1 }); return; }
     gsap.to(dt[cu], { yPercent: 45, autoAlpha: 0, duration: 0.4, ease: 'power2.in' });
     // Web cũ bay ra trước, sang trái, rồi quay lại ở cuối hàng
     gsap.set(win[cu], { zIndex: 4 });
     gsap.timeline()
       .to(win[cu], { xPercent: -46, z: 170, rotationY: 34, autoAlpha: 0, duration: 0.75, ease: 'power2.in' })
-      .set(win[cu], { ...VI_TRI[cho(cu, k)], z: -620, zIndex: 3 - cho(cu, k) })
+      .set(win[cu], { ...VI_TRI[cho(cu, k)], autoAlpha: 0, z: -620, zIndex: 3 - cho(cu, k) })
       .to(win[cu].querySelector('.view img'), { y: 0, scale: 1, duration: 0.01 })
-      .to(win[cu], { ...VI_TRI[cho(cu, k)], autoAlpha: 1, duration: 0.8, ease: 'power3.out' });
-    win.forEach((w, i) => { if (i !== cu) { gsap.set(w, { zIndex: 3 - cho(i, k) }); gsap.to(w, { ...VI_TRI[cho(i, k)], autoAlpha: 1, duration: 1.15, delay: 0.25, ease: 'power3.inOut' }); } });
+      .to(win[cu], { ...VI_TRI[cho(cu, k)], duration: 0.8, ease: 'power3.out' });
+    win.forEach((w, i) => { if (i !== cu) { gsap.set(w, { zIndex: 3 - cho(i, k) }); gsap.to(w, { ...VI_TRI[cho(i, k)], duration: 1.15, delay: 0.25, ease: 'power3.inOut' }); } });
     gsap.delayedCall(1.05, () => { if (nay === k) loe(k); });
     hienDT(k, 1);
     chayLuot(k, 1.1);
@@ -92,7 +93,7 @@
 
   // Vào trang: ba cửa sổ bay từ xa tới, xòe thành hàng
   win.forEach((w, i) => gsap.fromTo(w, { x: 0, y: 0, xPercent: 40, yPercent: 30, z: -1500, rotationY: -65, rotationX: 22, autoAlpha: 0, filter: VI_TRI[cho(i, 0)].filter, transformOrigin: '50% 60%', zIndex: 3 - cho(i, 0) },
-    { ...VI_TRI[cho(i, 0)], autoAlpha: 1, duration: 1.5, delay: 0.25 + cho(i, 0) * 0.16, ease: 'power3.out' }));
+    { ...VI_TRI[cho(i, 0)], duration: 1.5, delay: 0.25 + cho(i, 0) * 0.16, ease: 'power3.out' }));
   hienDT(0, 1.35);
   gsap.delayedCall(1.5, () => loe(0));
   chayLuot(0, 1.7);

@@ -75,12 +75,12 @@
   /* ---------- Hero: các web thật xếp lớp ---------- */
   $('#scene').innerHTML = D.hero.map((w) => `
     <div class="win"><div class="bar-w"><i></i><i></i><i></i><span>${esc(w.diaChi)}</span></div>
-    <div class="view"><img src="${esc(w.anh)}" alt="Trang chủ ${esc(w.ten)}"></div><b class="glare"></b></div>`).join('') +
+    <div class="view"><img src="${esc(w.anh)}" alt="Giao diện ${esc(w.ten)}"></div><b class="glare"></b></div>`).join('') +
     D.hero.map((w) => (w.anhDT ? `<div class="dt"><img src="${esc(w.anhDT)}" alt="${esc(w.ten)} trên điện thoại"></div>` : '<div class="dt trong"></div>')).join('');
   $('#tabs').innerHTML = D.hero.map((w) => `<button type="button"><span>${esc(w.ten)}</span><i><b></b></i></button>`).join('');
   const win = [...document.querySelectorAll('.win')], dt = [...document.querySelectorAll('.dt')], tab = [...document.querySelectorAll('#tabs button')];
   window.chonWeb = (k) => {
-    win.forEach((w, i) => { const v = (i - k + win.length) % win.length; w.dataset.v = Math.min(v, 2); w.setAttribute('aria-hidden', v !== 0); });
+    win.forEach((w, i) => { const v = (i - k + win.length) % win.length; w.dataset.v = Math.min(v, 3); w.setAttribute('aria-hidden', v !== 0); });
     dt.forEach((d, i) => d.classList.toggle('hien', i === k));
     tab.forEach((t, i) => t.setAttribute('aria-pressed', i === k));
     $('#ghi-chu').textContent = D.hero[k].ghiChu;
