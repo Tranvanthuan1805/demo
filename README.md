@@ -7,7 +7,7 @@ Trang tĩnh HTML/CSS/JS, không cần build. Mở `index.html` là chạy.
 | `content.js` | Học phí, liên hệ, lộ trình, dự án, giảng viên. Sửa nội dung ở đây |
 | `index.html` | Khung trang, phần cam kết, quyền lợi |
 | `style.css` | Giao diện |
-| `app.js` | Demo ở đầu trang, lọc dự án, form đăng ký qua Zalo |
+| `app.js` | Các web ở hero, lọc dự án, form đăng ký qua Zalo |
 | `motion.js` | Toàn bộ chuyển động (GSAP). Xóa dòng nạp file này là trang tĩnh, vẫn dùng bình thường |
 | `assets/` | Ảnh, font, icon, thư viện GSAP |
 

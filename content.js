@@ -11,6 +11,13 @@ window.NOI_DUNG = {
   /* Chữ lớn ở mục Học phí. Muốn công khai giá thì thay bằng số, ví dụ '5.000.000đ' */
   hocPhi: 'Liên hệ để được tư vấn',
 
+  /* WEB THẬT hiện ở hero. anh: ảnh dài thì tự cuộn. anhDT: ảnh bản điện thoại, bỏ trống nếu không có */
+  hero: [
+    { ten: 'SmartHomework', diaChi: 'smarthomework.com.vn', anh: 'assets/img/smarthomework-dai.webp', anhDT: 'assets/img/smarthomework-dt.webp', ghiChu: 'Gần 10.000 học sinh đang dùng' },
+    { ten: 'EzLuyenThi', diaChi: 'ezluyenthi.id.vn', anh: 'assets/img/ezluyenthi-dai.webp', anhDT: 'assets/img/ezluyenthi-dt.webp', ghiChu: 'Giải Nhất Web Design Innovation 2026' },
+    { ten: 'The IELTS Dictionary', diaChi: 'The IELTS Dictionary', anh: 'assets/img/tid.webp', ghiChu: 'Hơn 200.000 người dùng' },
+  ],
+
   /* CÔNG NGHỆ chạy ngang dưới hero */
   congNghe: [
     ['Claude', 'assets/tech/claude.svg'], ['OpenAI', 'assets/tech/openai.svg'], ['Gemini', 'assets/tech/googlegemini.svg'],
@@ -138,7 +145,7 @@ window.NOI_DUNG = {
       link: 'https://ezluyenthi.id.vn/',
     },
     {
-      ten: 'VITEC', nhom: 'mentor', nguoiLam: 'Mentor Thuần và đội DUOTECH',
+      ten: 'VITEC', nhom: 'mentor', nguoiLam: 'Mentor Thuần: sáng lập dự án',
       anh: 'assets/img/vitec.webp',
       moTa: 'Sàn sản phẩm số cho ngành CNTT, đang trong giai đoạn xây dựng.',
     },
@@ -151,9 +158,9 @@ window.NOI_DUNG = {
   giangVien: [
     {
       ten: 'Trần Văn Thuần',
-      vaiTro: 'Giảng viên chính, Tổng Giám đốc DUOTECH',
+      vaiTro: 'Người thiết kế và trực tiếp giảng dạy khóa học',
       anh: 'assets/img/thuan.webp',
-      gioiThieu: 'Thuần làm phần mềm cho khách hàng trong và ngoài nước, chủ yếu là sản phẩm giáo dục và ứng dụng AI. Trong lớp, anh dạy đúng quy trình đang dùng ở công ty: phân tích yêu cầu, giao việc cho AI, kiểm tra lại rồi mới bàn giao.',
+      gioiThieu: 'Thuần làm phần mềm cho khách hàng trong và ngoài nước, chủ yếu là sản phẩm giáo dục và ứng dụng AI. Trong lớp, anh dạy đúng quy trình anh dùng khi làm dự án thật: phân tích yêu cầu, giao việc cho AI, kiểm tra lại rồi mới bàn giao.',
       thanhTich: [
         'Giải Nhất Web Design Innovation 2026, vượt hơn 80 đội tại Đà Nẵng',
         'Hơn 30 dự án phần mềm đã bàn giao',

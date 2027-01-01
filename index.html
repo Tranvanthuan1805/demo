@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Khóa học Vibe Coding cam kết đầu ra | DUOTECH</title>
+<title>Khóa học Vibe Coding cam kết đầu ra | Trần Văn Thuần</title>
 <meta name="description" content="8 tuần học live cùng mentor, tự xây và đưa lên mạng một web app có AI. Xem lộ trình từng tuần, dự án đã làm và hồ sơ giảng viên.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Khóa học Vibe Coding cam kết đầu ra">
@@ -19,7 +19,7 @@
 
 <header class="top" id="top">
   <div class="wrap top-in">
-    <a class="brand" href="#main">Vibe Coding <span>by DUOTECH</span></a>
+    <a class="brand" href="#main">Vibe Coding <span>cùng Trần Văn Thuần</span></a>
     <nav class="nav" aria-label="Mục lục trang">
       <a href="#cam-ket">Cam kết</a><a href="#lo-trinh">Lộ trình</a><a href="#du-an">Dự án</a><a href="#giang-vien">Giảng viên</a><a href="#hoc-phi">Học phí</a>
     </nav>
@@ -34,30 +34,17 @@
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1><span class="ln"><span>Ra lệnh cho AI.</span></span> <span class="ln ln-y"><span>Ra sản phẩm thật.</span></span></h1>
-      <p class="lead">Khóa Vibe Coding 8 tuần, học live với mentor. Bạn tự xây và đưa lên mạng một web app có AI, và chúng tôi cam kết đầu ra đó.</p>
+      <p class="lead">Khóa Vibe Coding 8 tuần, học live với mentor. Bạn tự xây và đưa lên mạng một web app có AI, và mình cam kết đầu ra đó.</p>
       <div class="hero-cta">
         <a class="btn btn-yellow" href="#dang-ky">Đăng ký học</a>
         <a class="btn btn-ghost" href="#lo-trinh">Xem lộ trình 8 tuần</a>
       </div>
     </div>
 
-    <div class="demo" id="demo">
-      <div class="ask">
-        <div class="chips" role="group" aria-label="Chọn một yêu cầu mẫu">
-          <button type="button" data-k="cafe" aria-pressed="true">Quán cà phê</button>
-          <button type="button" data-k="lop" aria-pressed="false">Bảng điểm lớp</button>
-          <button type="button" data-k="bot" aria-pressed="false">Chatbot tư vấn</button>
-        </div>
-        <p class="prompt"><span id="prompt"></span><i aria-hidden="true"></i></p>
-      </div>
-      <div class="stage">
-        <div class="scene" id="scene">
-          <div class="pl pl-db" aria-hidden="true"><p>Cơ sở dữ liệu</p><div id="db"></div></div>
-          <div class="pl pl-api" aria-hidden="true"><p>API</p><pre id="api"></pre></div>
-          <div class="pl pl-ui"><div class="screen" id="screen"></div></div>
-        </div>
-      </div>
-      <div class="demo-f"><span id="buoc"></span><button type="button" id="dung" aria-pressed="false">Dừng chuyển động</button></div>
+    <div class="show" id="show">
+      <div class="stage"><div class="scene" id="scene"></div></div>
+      <div class="tabs" id="tabs" role="group" aria-label="Web mentor đã làm"></div>
+      <div class="show-f"><p id="ghi-chu"></p><button type="button" id="dung" aria-pressed="false">Dừng chuyển động</button></div>
     </div>
   </div>
 </section>
@@ -76,7 +63,7 @@
 <section class="sec" id="cam-ket">
   <div class="wrap">
     <h2>Cam kết đầu ra</h2>
-    <p class="intro">Cam kết của chúng tôi là về sản phẩm và kỹ năng, những thứ mở ra xem được. Đổi lại, bạn cũng có phần việc của mình.</p>
+    <p class="intro">Cam kết của mình là về sản phẩm và kỹ năng, những thứ mở ra xem được. Đổi lại, bạn cũng có phần việc của mình.</p>
     <div class="deal">
       <div class="deal-a">
         <h3>Học xong, bạn có</h3>
@@ -95,7 +82,7 @@
           <li>Nộp đủ sản phẩm mỗi tuần.</li>
           <li>Bảo vệ capstone ở Demo Day.</li>
         </ol>
-        <p>Đủ ba điều này, bạn nhận chứng nhận hoàn thành khóa học do DUOTECH cấp.</p>
+        <p>Đủ ba điều này, bạn nhận chứng nhận hoàn thành khóa học do mentor Thuần cấp.</p>
       </div>
     </div>
   </div>
@@ -144,7 +131,7 @@
         <li>Mentor review code và tư vấn 1-1 theo dự án của bạn</li>
         <li>Bộ template và prompt dùng lại cho dự án sau</li>
         <li>Cộng đồng học viên để trao đổi và tìm cơ hội hợp tác</li>
-        <li>Chứng nhận hoàn thành từ DUOTECH</li>
+        <li>Chứng nhận hoàn thành khóa học</li>
         <li>Hỗ trợ giải đáp giai đoạn đầu sau khóa học</li>
       </ul>
       <h3>Hợp với bạn nếu</h3>
@@ -158,7 +145,7 @@
   <div class="wrap join-in">
     <div>
       <h2>Nói cho mentor biết bạn muốn xây gì</h2>
-      <p>Điền ba ô, chúng tôi soạn sẵn tin nhắn để bạn dán vào Zalo. Mentor sẽ tư vấn lịch học và trả lời câu hỏi của bạn ở đó.</p>
+      <p>Điền ba ô, trang sẽ soạn sẵn tin nhắn để bạn dán vào Zalo. Mentor sẽ tư vấn lịch học và trả lời câu hỏi của bạn ở đó.</p>
       <p class="direct">Hoặc liên hệ thẳng: <a id="tel"></a>, <a id="mail"></a></p>
     </div>
     <form id="form" novalidate>
@@ -182,8 +169,8 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p><b>Công ty Cổ phần Công nghệ DUOTECH</b><br>Lô 5 B2.40 Khu đô thị FPT, Hòa Hải, Ngũ Hành Sơn, Đà Nẵng</p>
-    <p><a href="https://duotechgroup.vn">duotechgroup.vn</a></p>
+    <p><b>Vibe Coding cùng Trần Văn Thuần</b><br>Khóa học do Thuần tự thiết kế và trực tiếp giảng dạy.</p>
+    <p><a href="https://github.com/Tranvanthuan1805" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://www.youtube.com/@AIX_V1_2026" target="_blank" rel="noopener">YouTube AIX</a></p>
   </div>
 </footer>
 <script src="assets/vendor/gsap.min.js"></script>

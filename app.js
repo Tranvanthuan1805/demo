@@ -8,7 +8,7 @@
   /* ---------- Nội dung ---------- */
   $('#price').textContent = D.hocPhi;
   $('#hoi-phi').href = 'https://zalo.me/' + D.lienHe.zalo;
-  const cn = D.congNghe.map(([t, i]) => `<li><img${['TypeScript', 'Next.js', 'PostgreSQL'].includes(t) ? ' class="nen-dac"' : ''} src="${esc(i)}" alt="" width="26" height="26">${esc(t)}</li>`).join('');
+  const cn = D.congNghe.map(([t, i]) => `<li><img${['TypeScript', 'Next.js'].includes(t) ? ' class="nen-dac"' : ''} src="${esc(i)}" alt="" width="26" height="26">${esc(t)}</li>`).join('');
   $('#band').innerHTML = `<ul>${cn}</ul><ul aria-hidden="true">${cn}</ul>`;
   $('#tel').textContent = D.lienHe.zaloHienThi;
   $('#tel').href = 'tel:' + D.lienHe.zalo;
@@ -72,78 +72,21 @@
       <p><b>${esc(g.vaiTro)}</b></p><p>${esc(g.gioiThieu)}</p><ul class="ticks">${li(g.thanhTich || [])}</ul>
       <p class="links">${links(g)}</p></article>`).join('')}</div>` : '');
 
-  /* ---------- Demo: câu lệnh thành trang web ---------- */
-  const screen = $('#screen');
-  const tien = (n) => n.toLocaleString('vi-VN') + 'đ';
-  const DEMO = {
-    cafe: {
-      db: [['mon', 'gia'], ['Cà phê sữa đá', '25000'], ['Bạc xỉu', '29000'], ['Trà đào cam sả', '35000']],
-      api: "app.post('/don-hang', async (req) => {\n  const mon = await db.mon.tim(req.ids);\n  const tong = mon.reduce(\n    (t, m) => t + m.gia, 0);\n  return db.don.tao({ mon, tong });\n});",
-      lenh: 'Làm web gọi món cho quán cà phê. Có menu, nút thêm món và tự cộng tiền.',
-      ve() {
-        const mon = [['Cà phê sữa đá', 25000], ['Bạc xỉu', 29000], ['Trà đào cam sả', 35000]];
-        return `<div class="s-head"><strong>Cà phê đầu ngõ</strong></div>` +
-          mon.map(([t, g]) => `<div class="s-row"><span>${t}</span><span>${tien(g)}</span><button type="button" data-g="${g}" aria-label="Thêm ${t}">+</button></div>`).join('') +
-          `<div class="s-foot"><span id="tong" aria-live="polite">Chưa chọn món</span><button type="button" id="xoa">Xóa món</button></div>`;
-      },
-      noi() {
-        let n = 0, t = 0; const o = $('#tong');
-        const in_ = () => { o.textContent = n ? `${n} món, ${tien(t)}` : 'Chưa chọn món'; };
-        screen.querySelectorAll('[data-g]').forEach((b) => { b.onclick = () => { n++; t += +b.dataset.g; in_(); }; });
-        $('#xoa').onclick = () => { n = t = 0; in_(); };
-      },
-    },
-    lop: {
-      db: [['ten', 'diem'], ['Bình', '7.5'], ['Chi', '9'], ['Dũng', '6'], ['Hà', '8.5']],
-      api: "app.get('/diem', async (req) => {\n  const ds = await db.diem.cuaLop('10A');\n  if (req.xep === 'diem') {\n    ds.sort((a, b) => b.diem - a.diem);\n  }\n  return ds;\n});",
-      lenh: 'Làm bảng điểm cho lớp học. Vẽ điểm thành thanh ngang, có nút xếp từ cao xuống thấp.',
-      ve() {
-        return `<div class="s-head"><strong>Điểm lớp 10A</strong><button type="button" id="xep">Xếp theo điểm</button></div><div id="bars"></div>`;
-      },
-      noi() {
-        const goc = [['Bình', 7.5], ['Chi', 9], ['Dũng', 6], ['Hà', 8.5], ['Khoa', 7], ['Linh', 9.5]];
-        let xep = false;
-        const ve = () => {
-          const d = xep ? [...goc].sort((a, b) => b[1] - a[1]) : goc;
-          $('#bars').innerHTML = d.map(([t, v]) => `<div class="bar"><span>${t}</span><i style="width:${v * 10}%"></i><b>${String(v).replace('.', ',')}</b></div>`).join('');
-          $('#xep').textContent = xep ? 'Xếp theo tên' : 'Xếp theo điểm';
-        };
-        ve();
-        $('#xep').onclick = () => { xep = !xep; ve(); };
-      },
-    },
-    bot: {
-      db: [['cau_hoi', 'tra_loi'], ['Học online à?', 'Đúng rồi'], ['Cần biết code?', 'Nên biết'], ['Học xong có gì?', 'Web app']],
-      api: "app.post('/chat', async (req) => {\n  const nguCanh = await timTaiLieu(req.hoi);\n  return ai.traLoi({\n    hoi: req.hoi,\n    nguCanh,\n  });\n});",
-      lenh: 'Làm chatbot tư vấn khóa học. Khách bấm câu hỏi có sẵn là được trả lời ngay.',
-      hoi: {
-        'Học online à?': 'Đúng rồi, học trực tiếp qua mạng, 2 buổi mỗi tuần.',
-        'Cần biết code không?': 'Bạn nên biết biến, hàm, vòng lặp và quen HTML/CSS.',
-        'Học xong có gì?': 'Một web app có AI đang chạy, kèm portfolio từ 5 sản phẩm.',
-      },
-      ve() {
-        return `<div class="s-head"><strong>Trợ lý khóa học</strong></div><div id="chat" aria-live="polite"><p class="msg">Chào bạn, bạn muốn hỏi gì?</p></div><div class="qs">${Object.keys(this.hoi).map((q) => `<button type="button">${q}</button>`).join('')}</div>`;
-      },
-      noi() {
-        screen.querySelectorAll('.qs button').forEach((b) => {
-          b.onclick = () => { $('#chat').innerHTML = `<p class="msg me">${b.textContent}</p><p class="msg">${this.hoi[b.textContent]}</p>`; };
-        });
-      },
-    },
+  /* ---------- Hero: các web thật xếp lớp ---------- */
+  $('#scene').innerHTML = D.hero.map((w) => `
+    <div class="win"><div class="bar-w"><i></i><i></i><i></i><span>${esc(w.diaChi)}</span></div>
+    <div class="view"><img src="${esc(w.anh)}" alt="Trang chủ ${esc(w.ten)}"></div><b class="glare"></b></div>`).join('') +
+    D.hero.map((w) => (w.anhDT ? `<div class="dt"><img src="${esc(w.anhDT)}" alt="${esc(w.ten)} trên điện thoại"></div>` : '<div class="dt trong"></div>')).join('');
+  $('#tabs').innerHTML = D.hero.map((w) => `<button type="button"><span>${esc(w.ten)}</span><i><b></b></i></button>`).join('');
+  const win = [...document.querySelectorAll('.win')], dt = [...document.querySelectorAll('.dt')], tab = [...document.querySelectorAll('#tabs button')];
+  window.chonWeb = (k) => {
+    win.forEach((w, i) => { const v = (i - k + win.length) % win.length; w.dataset.v = Math.min(v, 2); w.setAttribute('aria-hidden', v !== 0); });
+    dt.forEach((d, i) => d.classList.toggle('hien', i === k));
+    tab.forEach((t, i) => t.setAttribute('aria-pressed', i === k));
+    $('#ghi-chu').textContent = D.hero[k].ghiChu;
   };
-  /* motion.js gọi dungDemo để dựng từng lớp; không có motion.js thì hiện bản hoàn chỉnh */
-  window.DEMO = DEMO;
-  window.dungDemo = (k) => {
-    const d = DEMO[k];
-    document.querySelectorAll('#demo .chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k));
-    $('#db').innerHTML = d.db.map((r) => `<div>${r.map((c) => `<span>${esc(c)}</span>`).join('')}</div>`).join('');
-    $('#api').textContent = d.api;
-    $('#prompt').textContent = d.lenh;
-    $('#buoc').textContent = 'Xong. Trang này bấm được, bạn thử nhé.';
-    screen.innerHTML = d.ve(); d.noi();
-  };
-  $('#demo .chips').onclick = (e) => { const b = e.target.closest('button'); if (b) (window.chayDemo || window.dungDemo)(b.dataset.k, true); };
-  window.dungDemo('cafe');
+  tab.forEach((t, i) => { t.onclick = () => (window.chuyenWeb || window.chonWeb)(i, true); });
+  window.chonWeb(0);
 
   /* ---------- Đăng ký: soạn tin, sao chép, mở Zalo ---------- */
   $('#form').onsubmit = async (e) => {

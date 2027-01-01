@@ -13,7 +13,7 @@
     .from('.hero h1 .ln > span', { yPercent: 115, duration: 1, stagger: 0.14 })
     .from('.lead', { y: 24, opacity: 0, duration: 0.7 }, 0.45)
     .from('.hero-cta .btn', { y: 20, opacity: 0, duration: 0.6, stagger: 0.1, clearProps: 'all' }, 0.6)
-    .from('.ask', { y: -30, opacity: 0, duration: 0.8 }, 0.25);
+    .from('.tabs button, .show-f', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, 1.1);
 
   /* ---------- Hero: nền sóng điểm, sáng lên quanh con trỏ ---------- */
   const cv = $('#nen'), cx = cv.getContext('2d');
@@ -39,63 +39,74 @@
   }
   gsap.ticker.add(veNen);
 
-  /* ---------- Hero: câu lệnh, ba lớp 3D, ghép thành trang ---------- */
-  const canh = $('#scene'), db = $('.pl-db'), api = $('.pl-api'), ui = $('.pl-ui'), buoc = $('#buoc');
-  const THU_TU = ['cafe', 'lop', 'bot'];
-  let tl, tuChay = true, phang = false, hienTai = 'cafe';
-  const noi = (s) => () => { buoc.textContent = s; };
-  const nho = () => innerWidth < 600;
+  /* ---------- Hero: web thật xếp lớp 3D, tự cuộn và đổi lượt ---------- */
+  const canh = $('#scene'), win = $$('.win'), dt = $$('.dt'), vach = $$('#tabs i b'), n = win.length;
+  const GOC = { x: 0, y: 0, rotationY: -9, rotationX: 3, transformOrigin: '50% 60%' };
+  const VI_TRI = [
+    { xPercent: 0, yPercent: 0, z: 0, filter: 'brightness(1)', ...GOC },
+    { xPercent: 5, yPercent: -15, z: -190, filter: 'brightness(0.62)', ...GOC },
+    { xPercent: 10, yPercent: -31, z: -380, filter: 'brightness(0.36)', ...GOC },
+  ];
+  const cho = (i, k) => Math.min((i - k + n) % n, 2);
+  let nay = 0, luot, tuChay = true;
 
-  window.chayDemo = (k, nguoiBam) => {
-    if (nguoiBam) tuChay = false;
-    hienTai = k; phang = false;
-    if (tl) tl.kill();
-    window.dungDemo(k);
-    if (dung) { gsap.set([canh, ui], { clearProps: 'all' }); gsap.set([db, api], { clearProps: 'all' }); return; }
-    const o = $('#prompt'), chu = DEMO[k].lenh.split(' '), dem = { n: 0 };
-    const con = [...$('#screen').children].flatMap((c) => (c.id === 'bars' ? [...c.children] : [c]));
-    const vach = k === 'lop' ? $$('#screen .bar i') : [];
-    const code = $('#api'), ma = code.textContent, go = { n: 0 };
-    o.textContent = ''; code.textContent = '';
-    const z = nho() ? 84 : 128, ti = nho() ? 0.58 : 0.64;
-    gsap.set([db, api, ui], { autoAlpha: 0, x: 0, y: 0, pointerEvents: 'none' });
-    gsap.set(canh, { rotationX: 54, rotationY: 0, rotationZ: -34, scale: ti, y: nho() ? 20 : 30 });
-    tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .call(noi('AI đang đọc yêu cầu'), null, 0)
-      .to(dem, { n: chu.length, duration: chu.length * 0.06, ease: 'none', onUpdate: () => { o.textContent = chu.slice(0, Math.ceil(dem.n)).join(' '); } }, 0.1)
-      .addLabel('lop', '>0.1')
-      .call(noi('Dựng cơ sở dữ liệu'), null, 'lop')
-      .fromTo(db, { z: 420, autoAlpha: 0 }, { z: -z, autoAlpha: 1, duration: 0.75 }, 'lop')
-      .from('#db div', { opacity: 0, x: -30, stagger: 0.07, duration: 0.35 }, 'lop+=0.35')
-      .call(noi('Viết API'), null, 'lop+=0.85')
-      .fromTo(api, { z: 480, autoAlpha: 0 }, { z: 0, autoAlpha: 0.96, duration: 0.75 }, 'lop+=0.85')
-      .to(go, { n: ma.length, duration: 0.9, ease: 'none', onUpdate: () => { code.textContent = ma.slice(0, go.n | 0); } }, 'lop+=1.15')
-      .call(noi('Ghép giao diện'), null, 'lop+=1.95')
-      .fromTo(ui, { z: 540, autoAlpha: 0 }, { z, autoAlpha: 0.97, duration: 0.8 }, 'lop+=1.95')
-      .to(canh, { rotationZ: -28, duration: 2.9, ease: 'none' }, 'lop')
-      .addLabel('ghep', 'lop+=2.95')
-      .to(canh, { rotationX: 0, rotationZ: 0, scale: 1, y: 0, duration: 1, ease: 'power3.inOut' }, 'ghep')
-      .to([db, api, ui], { z: 0, duration: 1, ease: 'power3.inOut' }, 'ghep')
-      .to([db, api], { autoAlpha: 0, duration: 0.3 }, 'ghep+=0.65')
-      .to(ui, { autoAlpha: 1, duration: 0.3 }, 'ghep+=0.5')
-      .from(con, { y: 16, opacity: 0, stagger: 0.07, duration: 0.45, clearProps: 'transform,opacity' }, 'lop+=2.3')
-      .set(ui, { pointerEvents: 'auto' })
-      .call(() => { phang = true; buoc.textContent = 'Xong. Trang này bấm được, bạn thử nhé.'; })
-      .call(() => { if (tuChay && !dung && trongHero) window.chayDemo(THU_TU[(THU_TU.indexOf(k) + 1) % 3]); }, null, '+=6');
-    if (vach.length) tl.from(vach, { scaleX: 0, transformOrigin: '0 50%', stagger: 0.07, duration: 0.6, clearProps: 'transform' }, 'lop+=2.4');
+  // Trang đang ở trước: cuộn xuống rồi về, thanh thời gian chạy, hết giờ thì sang web kế tiếp
+  function chayLuot(k, tre = 0) {
+    const anh = win[k].querySelector('.view img'), khung = win[k].querySelector('.view');
+    const xa = Math.max(0, anh.offsetHeight - khung.offsetHeight);
+    luot = gsap.timeline({ delay: tre, onComplete: () => { if (tuChay && !dung && trongHero) window.chuyenWeb((k + 1) % n); } });
+    luot.fromTo(vach[k], { scaleX: 0 }, { scaleX: 1, duration: 7.5, ease: 'none' }, 0);
+    if (xa > 8) luot.to(anh, { y: -xa, duration: 2.6, ease: 'power2.inOut' }, 1.4).to(anh, { y: 0, duration: 1.6, ease: 'power2.inOut' }, 5.6);
+    else luot.fromTo(anh, { scale: 1 }, { scale: 1.07, duration: 7.5, ease: 'none' }, 0);
+  }
+  const loe = (k) => gsap.fromTo(win[k].querySelector('.glare'), { xPercent: -110, x: 0 }, { xPercent: 110, duration: 1.1, ease: 'power2.inOut' });
+  const hienDT = (k, tre) => {
+    if (dt[k].classList.contains('trong')) return;
+    gsap.fromTo(dt[k], { x: 0, y: 0, yPercent: 60, rotationY: -38, rotationX: 3, z: 90, autoAlpha: 0 }, { yPercent: 0, rotationY: -9, autoAlpha: 1, duration: 0.95, delay: tre, ease: 'back.out(1.25)' });
   };
-  window.chayDemo('cafe');
-  $('#screen').addEventListener('pointerenter', () => { if (phang) tuChay = false; });
-  $('#screen').addEventListener('focusin', () => { tuChay = false; });
 
+  window.chuyenWeb = (k, nguoiBam) => {
+    if (nguoiBam) tuChay = false;
+    if (k === nay) return;
+    const cu = nay; nay = k;
+    if (luot) luot.kill();
+    gsap.killTweensOf([...win, ...dt, ...vach]);
+    gsap.set(vach, { scaleX: 0 });
+    window.chonWeb(k);
+    gsap.set(dt, { visibility: 'inherit' });
+    dt.forEach((d, i) => { if (i !== cu) gsap.set(d, { autoAlpha: 0 }); });
+    if (dung) { win.forEach((w, i) => gsap.set(w, { ...VI_TRI[cho(i, k)], autoAlpha: 1, zIndex: 3 - cho(i, k) })); gsap.set(dt[cu], { autoAlpha: 0 }); gsap.set(dt[k], { ...GOC, z: 90, yPercent: 0, autoAlpha: 1 }); gsap.set(vach[k], { scaleX: 1 }); return; }
+    gsap.to(dt[cu], { yPercent: 45, autoAlpha: 0, duration: 0.4, ease: 'power2.in' });
+    // Web cũ bay ra trước, sang trái, rồi quay lại ở cuối hàng
+    gsap.set(win[cu], { zIndex: 4 });
+    gsap.timeline()
+      .to(win[cu], { xPercent: -46, z: 170, rotationY: 34, autoAlpha: 0, duration: 0.75, ease: 'power2.in' })
+      .set(win[cu], { ...VI_TRI[cho(cu, k)], z: -620, zIndex: 3 - cho(cu, k) })
+      .to(win[cu].querySelector('.view img'), { y: 0, scale: 1, duration: 0.01 })
+      .to(win[cu], { ...VI_TRI[cho(cu, k)], autoAlpha: 1, duration: 0.8, ease: 'power3.out' });
+    win.forEach((w, i) => { if (i !== cu) { gsap.set(w, { zIndex: 3 - cho(i, k) }); gsap.to(w, { ...VI_TRI[cho(i, k)], autoAlpha: 1, duration: 1.15, delay: 0.25, ease: 'power3.inOut' }); } });
+    gsap.delayedCall(1.05, () => { if (nay === k) loe(k); });
+    hienDT(k, 1);
+    chayLuot(k, 1.1);
+  };
+
+  // Vào trang: ba cửa sổ bay từ xa tới, xòe thành hàng
+  win.forEach((w, i) => gsap.fromTo(w, { x: 0, y: 0, xPercent: 40, yPercent: 30, z: -1500, rotationY: -65, rotationX: 22, autoAlpha: 0, filter: VI_TRI[cho(i, 0)].filter, transformOrigin: '50% 60%', zIndex: 3 - cho(i, 0) },
+    { ...VI_TRI[cho(i, 0)], autoAlpha: 1, duration: 1.5, delay: 0.25 + cho(i, 0) * 0.16, ease: 'power3.out' }));
+  hienDT(0, 1.35);
+  gsap.delayedCall(1.5, () => loe(0));
+  chayLuot(0, 1.7);
+
+  // Cả khối lơ lửng nhẹ và nghiêng theo con trỏ
+  const troi = gsap.to('.stage', { y: -10, duration: 2.8, ease: 'sine.inOut', repeat: -1, yoyo: true });
   if (chuot) {
-    const nx = gsap.quickTo(canh, 'rotationY', { duration: 0.6, ease: 'power2' }), ny = gsap.quickTo(canh, 'rotationX', { duration: 0.6, ease: 'power2' });
+    const nx = gsap.quickTo(canh, 'rotationY', { duration: 0.9, ease: 'power2' }), ny = gsap.quickTo(canh, 'rotationX', { duration: 0.9, ease: 'power2' });
     $('#hero').addEventListener('pointermove', (e) => {
       const r = cv.getBoundingClientRect(); tro.x = e.clientX - r.left; tro.y = e.clientY - r.top;
-      if (!phang || dung) return;
-      nx((tro.x / r.width - 0.5) * 9); ny((0.5 - tro.y / r.height) * 7);
+      if (dung) return;
+      nx((tro.x / r.width - 0.5) * 12); ny((0.5 - tro.y / r.height) * 9);
     });
-    $('#hero').addEventListener('pointerleave', () => { tro.x = tro.y = -999; if (phang) { nx(0); ny(0); } });
+    $('#hero').addEventListener('pointerleave', () => { tro.x = tro.y = -999; nx(0); ny(0); });
   }
 
   /* ---------- Dải công nghệ: chạy ngang, nhanh theo tốc độ cuộn ---------- */
@@ -113,12 +124,13 @@
     dung = !dung;
     e.target.setAttribute('aria-pressed', dung);
     e.target.textContent = dung ? 'Chạy lại chuyển động' : 'Dừng chuyển động';
-    if (dung) { bang.pause(); if (tl) tl.progress(1, true).kill(); window.chayDemo(hienTai); }
-    else { bang.play(); tuChay = true; window.chayDemo(hienTai); }
+    if (dung) { bang.pause(); troi.pause(); if (luot) luot.pause(); }
+    else { bang.play(); troi.play(); tuChay = true; if (luot) luot.kill(); chayLuot(nay); }
   };
   ScrollTrigger.create({ trigger: '#hero', start: 'top bottom', end: 'bottom top', onToggle: (s) => {
     trongHero = s.isActive;
-    if (s.isActive && phang && tuChay && !dung) window.chayDemo(hienTai);
+    if (dung || !luot) return;
+    if (s.isActive) { if (luot.progress() === 1 && tuChay) chayLuot(nay); else luot.play(); } else luot.pause();
   } });
 
   /* ---------- Thanh đọc và mục đang xem ---------- */
