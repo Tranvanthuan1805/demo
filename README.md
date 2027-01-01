@@ -8,7 +8,8 @@ Trang tĩnh HTML/CSS/JS, không cần build. Mở `index.html` là chạy.
 | `index.html` | Khung trang, phần cam kết, quyền lợi |
 | `style.css` | Giao diện |
 | `app.js` | Demo ở đầu trang, lọc dự án, form đăng ký qua Zalo |
-| `assets/` | Ảnh và font |
+| `motion.js` | Toàn bộ chuyển động (GSAP). Xóa dòng nạp file này là trang tĩnh, vẫn dùng bình thường |
+| `assets/` | Ảnh, font, icon, thư viện GSAP |
 
 ## Thêm dự án học viên
 Chép ảnh vào `assets/img/`, thêm một mục `nhom: 'hoc-vien'` vào `duAn` trong `content.js`. Nút lọc Mentor / Học viên tự hiện.

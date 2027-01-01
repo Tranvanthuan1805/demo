@@ -8,7 +8,16 @@ window.NOI_DUNG = {
     email: 'tranvanthuan.forwork@gmail.com',
   },
 
-  hocPhi: '8.000.000đ',
+  /* Chữ lớn ở mục Học phí. Muốn công khai giá thì thay bằng số, ví dụ '5.000.000đ' */
+  hocPhi: 'Liên hệ để được tư vấn',
+
+  /* CÔNG NGHỆ chạy ngang dưới hero */
+  congNghe: [
+    ['Claude', 'assets/tech/claude.svg'], ['OpenAI', 'assets/tech/openai.svg'], ['Gemini', 'assets/tech/googlegemini.svg'],
+    ['Next.js', 'assets/tech/nextjs.svg'], ['React', 'assets/tech/react.svg'], ['TypeScript', 'assets/tech/typescript.svg'],
+    ['Tailwind CSS', 'assets/tech/tailwindcss.svg'], ['Supabase', 'assets/tech/supabase.svg'], ['PostgreSQL', 'assets/tech/postgresql.svg'],
+    ['GitHub Actions', 'assets/tech/githubactions.svg'], ['Vercel', 'assets/tech/vercel.svg'],
+  ],
 
   /* LỘ TRÌNH 8 TUẦN */
   loTrinh: [

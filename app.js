@@ -7,6 +7,9 @@
 
   /* ---------- Nội dung ---------- */
   $('#price').textContent = D.hocPhi;
+  $('#hoi-phi').href = 'https://zalo.me/' + D.lienHe.zalo;
+  const cn = D.congNghe.map(([t, i]) => `<li><img src="${esc(i)}" alt="" width="26" height="26">${esc(t)}</li>`).join('');
+  $('#band').innerHTML = `<ul>${cn}</ul><ul aria-hidden="true">${cn}</ul>`;
   $('#tel').textContent = D.lienHe.zaloHienThi;
   $('#tel').href = 'tel:' + D.lienHe.zalo;
   $('#mail').textContent = D.lienHe.email;
@@ -31,7 +34,7 @@
     const ds = D.duAn.filter((p) => !nhom || p.nhom === nhom);
     $('#works').innerHTML = ds.map((p, i) => `
       <article class="work${i === 0 ? ' big' : ''}">
-        <img src="${esc(p.anh)}" alt="Giao diện ${esc(p.ten)}" loading="lazy">
+        <figure><img src="${esc(p.anh)}" alt="Giao diện ${esc(p.ten)}"></figure>
         <div><h3>${esc(p.ten)}</h3><p>${esc(p.moTa)}</p><p class="by">${esc(p.nguoiLam)}</p>
         ${p.link ? ngoai('Mở ' + p.ten, p.link) : ''}</div>
       </article>`).join('');
@@ -47,6 +50,7 @@
       const b = e.target.closest('button'); if (!b) return;
       loc.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
       veDuAn(b.dataset.n);
+      document.dispatchEvent(new Event('ve-du-an'));
     };
     if (coNhom.includes('hoc-vien')) $('.works-next span').remove();
   }
@@ -73,12 +77,14 @@
   const tien = (n) => n.toLocaleString('vi-VN') + 'đ';
   const DEMO = {
     cafe: {
+      db: [['mon', 'gia'], ['Cà phê sữa đá', '25000'], ['Bạc xỉu', '29000'], ['Trà đào cam sả', '35000']],
+      api: "app.post('/don-hang', async (req) => {\n  const mon = await db.mon.tim(req.ids);\n  const tong = mon.reduce(\n    (t, m) => t + m.gia, 0);\n  return db.don.tao({ mon, tong });\n});",
       lenh: 'Làm web gọi món cho quán cà phê. Có menu, nút thêm món và tự cộng tiền.',
       ve() {
         const mon = [['Cà phê sữa đá', 25000], ['Bạc xỉu', 29000], ['Trà đào cam sả', 35000]];
-        return `<div class="s-head pt"><strong>Cà phê đầu ngõ</strong></div>` +
-          mon.map(([t, g]) => `<div class="s-row pt"><span>${t}</span><span>${tien(g)}</span><button type="button" data-g="${g}" aria-label="Thêm ${t}">+</button></div>`).join('') +
-          `<div class="s-foot pt"><span id="tong" aria-live="polite">Chưa chọn món</span><button type="button" id="xoa">Xóa món</button></div>`;
+        return `<div class="s-head"><strong>Cà phê đầu ngõ</strong></div>` +
+          mon.map(([t, g]) => `<div class="s-row"><span>${t}</span><span>${tien(g)}</span><button type="button" data-g="${g}" aria-label="Thêm ${t}">+</button></div>`).join('') +
+          `<div class="s-foot"><span id="tong" aria-live="polite">Chưa chọn món</span><button type="button" id="xoa">Xóa món</button></div>`;
       },
       noi() {
         let n = 0, t = 0; const o = $('#tong');
@@ -88,23 +94,27 @@
       },
     },
     lop: {
+      db: [['ten', 'diem'], ['Bình', '7.5'], ['Chi', '9'], ['Dũng', '6'], ['Hà', '8.5']],
+      api: "app.get('/diem', async (req) => {\n  const ds = await db.diem.cuaLop('10A');\n  if (req.xep === 'diem') {\n    ds.sort((a, b) => b.diem - a.diem);\n  }\n  return ds;\n});",
       lenh: 'Làm bảng điểm cho lớp học. Vẽ điểm thành thanh ngang, có nút xếp từ cao xuống thấp.',
       ve() {
-        return `<div class="s-head pt"><strong>Điểm lớp 10A</strong><button type="button" id="xep">Xếp theo điểm</button></div><div id="bars"></div>`;
+        return `<div class="s-head"><strong>Điểm lớp 10A</strong><button type="button" id="xep">Xếp theo điểm</button></div><div id="bars"></div>`;
       },
-      noi(xong) {
+      noi() {
         const goc = [['Bình', 7.5], ['Chi', 9], ['Dũng', 6], ['Hà', 8.5], ['Khoa', 7], ['Linh', 9.5]];
         let xep = false;
-        const ve = (on) => {
+        const ve = () => {
           const d = xep ? [...goc].sort((a, b) => b[1] - a[1]) : goc;
-          $('#bars').innerHTML = d.map(([t, v]) => `<div class="bar pt${on ? ' on' : ''}"><span>${t}</span><i style="width:${v * 10}%"></i><b>${String(v).replace('.', ',')}</b></div>`).join('');
+          $('#bars').innerHTML = d.map(([t, v]) => `<div class="bar"><span>${t}</span><i style="width:${v * 10}%"></i><b>${String(v).replace('.', ',')}</b></div>`).join('');
           $('#xep').textContent = xep ? 'Xếp theo tên' : 'Xếp theo điểm';
         };
-        ve(xong);
-        $('#xep').onclick = () => { xep = !xep; ve(true); };
+        ve();
+        $('#xep').onclick = () => { xep = !xep; ve(); };
       },
     },
     bot: {
+      db: [['cau_hoi', 'tra_loi'], ['Học online à?', 'Đúng rồi'], ['Cần biết code?', 'Nên biết'], ['Học xong có gì?', 'Web app']],
+      api: "app.post('/chat', async (req) => {\n  const nguCanh = await timTaiLieu(req.hoi);\n  return ai.traLoi({\n    hoi: req.hoi,\n    nguCanh,\n  });\n});",
       lenh: 'Làm chatbot tư vấn khóa học. Khách bấm câu hỏi có sẵn là được trả lời ngay.',
       hoi: {
         'Học online à?': 'Đúng rồi, học trực tiếp qua mạng, 2 buổi mỗi tuần.',
@@ -112,7 +122,7 @@
         'Học xong có gì?': 'Một web app có AI đang chạy, kèm portfolio từ 5 sản phẩm.',
       },
       ve() {
-        return `<div class="s-head pt"><strong>Trợ lý khóa học</strong></div><div id="chat" aria-live="polite"><p class="msg pt">Chào bạn, bạn muốn hỏi gì?</p></div><div class="qs pt">${Object.keys(this.hoi).map((q) => `<button type="button">${q}</button>`).join('')}</div>`;
+        return `<div class="s-head"><strong>Trợ lý khóa học</strong></div><div id="chat" aria-live="polite"><p class="msg">Chào bạn, bạn muốn hỏi gì?</p></div><div class="qs">${Object.keys(this.hoi).map((q) => `<button type="button">${q}</button>`).join('')}</div>`;
       },
       noi() {
         screen.querySelectorAll('.qs button').forEach((b) => {
@@ -121,25 +131,19 @@
       },
     },
   };
-  const tinh = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let hen = [];
-  const sau = (f, ms) => hen.push(setTimeout(f, ms));
-  function chay(k, ngay) {
-    hen.forEach(clearTimeout); hen = [];
-    const d = DEMO[k], o = $('#prompt');
+  /* motion.js gọi dungDemo để dựng từng lớp; không có motion.js thì hiện bản hoàn chỉnh */
+  window.DEMO = DEMO;
+  window.dungDemo = (k) => {
+    const d = DEMO[k];
     document.querySelectorAll('#demo .chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k));
-    const dung = () => {
-      screen.innerHTML = d.ve(); d.noi(ngay);
-      screen.querySelectorAll('.pt').forEach((p, i) => (ngay ? p.classList.add('on') : sau(() => p.classList.add('on'), 120 + i * 170)));
-    };
-    if (ngay) { o.textContent = d.lenh; dung(); return; }
-    screen.innerHTML = ''; o.textContent = '';
-    const chu = d.lenh.split(' ');
-    chu.forEach((_, i) => sau(() => { o.textContent = chu.slice(0, i + 1).join(' '); }, i * 65));
-    sau(dung, chu.length * 65 + 200);
-  }
-  $('#demo .chips').onclick = (e) => { const b = e.target.closest('button'); if (b) chay(b.dataset.k, tinh); };
-  chay('cafe', tinh);
+    $('#db').innerHTML = d.db.map((r) => `<div>${r.map((c) => `<span>${esc(c)}</span>`).join('')}</div>`).join('');
+    $('#api').textContent = d.api;
+    $('#prompt').textContent = d.lenh;
+    $('#buoc').textContent = 'Xong. Trang này bấm được, bạn thử nhé.';
+    screen.innerHTML = d.ve(); d.noi();
+  };
+  $('#demo .chips').onclick = (e) => { const b = e.target.closest('button'); if (b) (window.chayDemo || window.dungDemo)(b.dataset.k, true); };
+  window.dungDemo('cafe');
 
   /* ---------- Đăng ký: soạn tin, sao chép, mở Zalo ---------- */
   $('#form').onsubmit = async (e) => {
