@@ -1,0 +1,20 @@
+# Landing page khóa học Vibe Coding
+
+Trang tĩnh HTML/CSS/JS, không cần build. Mở `index.html` là chạy.
+
+| File | Nội dung |
+| --- | --- |
+| `content.js` | Học phí, liên hệ, lộ trình, dự án, giảng viên. Sửa nội dung ở đây |
+| `index.html` | Khung trang, phần cam kết, quyền lợi |
+| `style.css` | Giao diện |
+| `app.js` | Demo ở đầu trang, lọc dự án, form đăng ký qua Zalo |
+| `assets/` | Ảnh và font |
+
+## Thêm dự án học viên
+Chép ảnh vào `assets/img/`, thêm một mục `nhom: 'hoc-vien'` vào `duAn` trong `content.js`. Nút lọc Mentor / Học viên tự hiện.
+
+## Thêm giảng viên
+Thêm một mục vào `giangVien` trong `content.js`.
+
+## Deploy
+Vercel, Framework Preset: Other, không cần build command.
