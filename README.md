@@ -4,7 +4,7 @@ Trang tĩnh HTML/CSS/JS, không cần build. Mở `index.html` là chạy.
 
 | File | Nội dung |
 | --- | --- |
-| `content.js` | Học phí, liên hệ, lộ trình, dự án, giảng viên. Sửa nội dung ở đây |
+| `content.js` | Học phí, liên hệ, ba lớp, lộ trình từng buổi, dự án, giảng viên. Sửa nội dung ở đây |
 | `index.html` | Khung trang, phần cam kết, quyền lợi |
 | `style.css` | Giao diện |
 | `app.js` | Các web ở hero, lọc dự án, form đăng ký qua Zalo |

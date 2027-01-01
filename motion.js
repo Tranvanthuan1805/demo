@@ -144,7 +144,7 @@
   const khi = (trigger, start = 'top 82%') => ({ trigger, start, once: true });
 
   // Tiêu đề mở từ trái sang
-  $$('.sec h2, .join h2').forEach((h) => gsap.from(h, { clipPath: 'inset(-20% 100% -20% 0)', x: -24, duration: 0.9, ease: 'power3.inOut', clearProps: 'all', scrollTrigger: khi(h) }));
+  $$('.sec h2, .da-head h2, .join h2').forEach((h) => gsap.from(h, { clipPath: 'inset(-20% 100% -20% 0)', x: -24, duration: 0.9, ease: 'power3.inOut', clearProps: 'all', scrollTrigger: khi(h) }));
 
   // Số đếm
   $$('[data-dem]').forEach((s) => {
@@ -185,20 +185,39 @@
     });
   });
 
-  // Dự án: ảnh mở như rèm, nghiêng theo con trỏ
+  // Dự án: các thẻ màu xếp chồng theo cuộn. Trang mẫu tự cuộn, thẻ cũ lùi ra sau và tối dần
+  let ctx;
   function duAn() {
-    $$('.work').forEach((w) => {
-      const f = w.querySelector('figure');
-      gsap.from(f, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'power4.inOut', clearProps: 'clipPath', scrollTrigger: khi(w) });
-      gsap.from(f.nextElementSibling.children, { y: 22, opacity: 0, stagger: 0.07, duration: 0.5, delay: 0.45, clearProps: 'all', scrollTrigger: khi(w) });
-      if (!chuot) return;
-      const a = gsap.quickTo(f, 'rotationY', { duration: 0.5 }), b = gsap.quickTo(f, 'rotationX', { duration: 0.5 });
-      gsap.set(f, { transformPerspective: 900 });
-      f.onpointermove = (e) => { const r = f.getBoundingClientRect(); a(((e.clientX - r.left) / r.width - 0.5) * 10); b((0.5 - (e.clientY - r.top) / r.height) * 10); };
-      f.onpointerleave = () => { a(0); b(0); };
+    if (ctx) ctx.revert();
+    if (innerHeight <= 560) return;
+    ctx = gsap.context(() => {
+      const the = $$('.work');
+      the.forEach((w, i) => {
+        const $w = (s) => w.querySelector(s);
+        const anh = $w('.view img'), khung = $w('.khung'), dtw = $w('.dt-w'), chu = $w('h3');
+        // Vào: cửa sổ dựng lên từ mặt phẳng nghiêng, điện thoại bay chéo, chữ trượt
+        const vao = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: w, start: 'top 95%', end: 'top 5%', scrub: 0.6 } });
+        vao.fromTo(khung, { rotationX: 48, rotationY: i % 2 ? 16 : -16, z: -320, yPercent: 34, transformPerspective: 1500 }, { rotationX: 0, rotationY: 0, z: 0, yPercent: 0 }, 0)
+          .fromTo(chu, { xPercent: (i % 2 ? 1 : -1) * (innerWidth < 960 ? 0 : 20), y: 60 }, { xPercent: 0, y: 0 }, 0)
+          .fromTo($w('.work-t').querySelectorAll('p'), { y: 90 }, { y: 0, stagger: 0.06 }, 0.1);
+        if (dtw) vao.fromTo(dtw, { yPercent: 120, rotation: 24 }, { yPercent: 0, rotation: 0 }, 0.2);
+        // Ở lại: trang mẫu cuộn bên trong khung theo tay người xem
+        const cuon = { trigger: '.works', start: () => `top+=${(i - 0.25) * w.offsetHeight} top`, end: () => `top+=${(i + 0.9) * w.offsetHeight} top`, scrub: 0.5, invalidateOnRefresh: true };
+        gsap.fromTo(anh, { y: 0 }, { y: () => -Math.max(0, anh.offsetHeight - $w('.view').offsetHeight), ease: 'none', scrollTrigger: cuon });
+        // Ra: thẻ kế phủ lên, thẻ này thu nhỏ, ngả ra sau
+        if (i === the.length - 1) return;
+        const tat = document.createElement('i'); tat.className = 'tat'; w.append(tat);
+        const dau = () => `top+=${i * w.offsetHeight} top`, cuoi = () => `top+=${(i + 1) * w.offsetHeight} top`;
+        gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.works', start: dau, end: cuoi, scrub: 0.4, invalidateOnRefresh: true } })
+          .to($w('.work-in'), { scale: 0.86, rotationX: 10, yPercent: -7, transformPerspective: 1400, transformOrigin: '50% 30%' }, 0)
+          .to(tat, { opacity: 0.6 }, 0);
+      });
     });
   }
   duAn();
+  document.addEventListener('doi-lop', () => {
+    gsap.fromTo('#lop-b > *', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.08, ease: 'power3.out', clearProps: 'all', onComplete: () => ScrollTrigger.refresh() });
+  });
   document.addEventListener('ve-du-an', () => { duAn(); ScrollTrigger.refresh(); });
 
   // Giảng viên

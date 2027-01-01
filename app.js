@@ -24,8 +24,8 @@
         <span class="wk-x" aria-hidden="true"></span>
       </summary>
       <div class="wk-b">
-        <div><h3>Nội dung</h3><ul>${li(w.hoc)}</ul></div>
-        <div><h3>Thực hành</h3><p>${esc(w.lam)}</p></div>
+        ${w.buoi.map((b, k) => `<div><h3>Buổi ${i * 2 + k + 1}: ${esc(b.ten)}</h3><ul>${li(b.hoc)}</ul></div>`).join('')}
+        <p class="wk-l"><b>Bài làm trong tuần:</b> ${esc(w.lam)}</p>
       </div>
     </details>`).join('');
 
@@ -33,10 +33,14 @@
   function veDuAn(nhom) {
     const ds = D.duAn.filter((p) => !nhom || p.nhom === nhom);
     $('#works').innerHTML = ds.map((p, i) => `
-      <article class="work${i === 0 ? ' big' : ''}">
-        <figure><img src="${esc(p.anh)}" alt="Giao diện ${esc(p.ten)}"></figure>
-        <div><h3>${esc(p.ten)}</h3><p>${esc(p.moTa)}</p><p class="by">${esc(p.nguoiLam)}</p>
-        ${p.link ? ngoai('Mở ' + p.ten, p.link) : ''}</div>
+      <article class="work" style="--nen:${esc(p.mau || '#14215C')};--i:${i}">
+        <div class="work-in wrap">
+          <div class="work-t"><h3>${esc(p.ten)}</h3><p>${esc(p.moTa)}</p><p class="by">${esc(p.nguoiLam)}</p>
+          ${p.link ? ngoai('Mở ' + p.ten, p.link) : ''}</div>
+          <div class="work-v"><div class="khung"><div class="bar-w"><i></i><i></i><i></i><span>${esc(p.ten)}</span></div>
+            <div class="view"><img src="${esc(p.anh)}" alt="Giao diện ${esc(p.ten)}" loading="lazy" width="1440" height="900"></div></div>
+            ${p.anhDT ? `<div class="dt-w"><img src="${esc(p.anhDT)}" alt="${esc(p.ten)} trên điện thoại" loading="lazy" width="490" height="985"></div>` : ''}</div>
+        </div>
       </article>`).join('');
   }
   veDuAn();
@@ -54,6 +58,28 @@
     };
     if (coNhom.includes('hoc-vien')) $('.works-next span').remove();
   }
+
+  /* ---------- Ba lớp ---------- */
+  $('#lop-t').innerHTML = D.lop.map((l, i) => `<button type="button" role="tab" id="lop-${i}" aria-controls="lop-b">${esc(l.ten)}</button>`).join('');
+  const nutLop = [...document.querySelectorAll('#lop-t button')];
+  window.chonLop = (k) => {
+    const l = D.lop[k];
+    nutLop.forEach((b, i) => { b.setAttribute('aria-selected', i === k); b.tabIndex = i === k ? 0 : -1; });
+    $('#lop-b').setAttribute('aria-labelledby', 'lop-' + k);
+    $('#lop-b').innerHTML = `<div><h3>${esc(l.anh)}</h3><p>${esc(l.hop)}</p></div>
+      <div><h4>Bạn có thể làm</h4><ul>${li(l.lam)}</ul></div>
+      <div><h4>Bạn mang về</h4><p>${esc(l.duoc)}</p></div>`;
+    $('#f-trinh').selectedIndex = k;
+    document.dispatchEvent(new Event('doi-lop'));
+  };
+  nutLop.forEach((b, i) => {
+    b.onclick = () => window.chonLop(i);
+    b.onkeydown = (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+      const k = (i + d + nutLop.length) % nutLop.length; window.chonLop(k); nutLop[k].focus();
+    };
+  });
+  window.chonLop(0);
 
   const [chinh, ...khac] = D.giangVien;
   const links = (g) => (g.lienKet || []).map(([t, u]) => ngoai(t, u)).join('');
@@ -94,7 +120,7 @@
     const ten = $('#f-ten').value.trim(), muon = $('#f-muon').value.trim();
     if (!ten) { $('#err').textContent = 'Nhập tên để mentor biết cách gọi bạn.'; $('#f-ten').focus(); return; }
     $('#err').textContent = '';
-    const tin = `Chào mentor, mình là ${ten}. Mình muốn hỏi về khóa Vibe Coding.\nTrình độ: ${$('#f-trinh').value}.` + (muon ? `\nMình muốn xây: ${muon}` : '');
+    const tin = `Chào mentor, mình tên ${ten}. Mình muốn hỏi về khóa Vibe Coding.\nMình là: ${$('#f-trinh').value}. Muốn học: ${$('#f-kieu').value}.` + (muon ? `\nMình muốn xây: ${muon}` : '');
     const url = 'https://zalo.me/' + D.lienHe.zalo;
     let ok = false;
     try { await navigator.clipboard.writeText(tin); ok = true; } catch (_) { /* trình duyệt chặn: hiện tin để chép tay */ }

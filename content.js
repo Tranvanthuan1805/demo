@@ -28,97 +28,101 @@ window.NOI_DUNG = {
     ['GitHub Actions', 'assets/tech/githubactions.svg'], ['Vercel', 'assets/tech/vercel.svg'],
   ],
 
-  /* LỘ TRÌNH 8 TUẦN */
+  /* BA LỚP. Người xem bấm để đổi */
+  lop: [
+    {
+      ten: 'Học sinh', anh: 'Học AI đúng cách, làm ra thứ của mình',
+      hop: 'Bạn đang đi học và muốn dùng AI để sáng tạo, không chỉ để hỏi bài.',
+      lam: ['Trang giới thiệu bản thân hoặc câu lạc bộ', 'Trò chơi nhỏ ôn từ vựng, ôn công thức', 'Web cho dự án ở trường'],
+      duoc: 'Biết chia một ý tưởng lớn thành từng bước, biết kiểm tra lại điều AI nói.',
+    },
+    {
+      ten: 'Sinh viên', anh: 'Có sản phẩm thật để mang đi xin việc',
+      hop: 'Bạn học ngành nào cũng được, muốn có sản phẩm cho đồ án, CV hoặc ý tưởng khởi nghiệp.',
+      lam: ['Web đồ án có đăng nhập và lưu dữ liệu', 'Trang cá nhân để gửi nhà tuyển dụng', 'Bản thử đầu tiên cho ý tưởng khởi nghiệp'],
+      duoc: 'Đi trọn từ ý tưởng đến đường link, tự tin kể lại mình đã làm thế nào.',
+    },
+    {
+      ten: 'Người đi làm', anh: 'Bớt việc tay chân, tự làm công cụ mình cần',
+      hop: 'Bạn bận, không rành kỹ thuật và muốn áp dụng ngay vào công việc hoặc cửa hàng.',
+      lam: ['Trang bán hàng hoặc đặt lịch', 'Công cụ quản lý khách, đơn, công việc', 'Quy trình tự gửi nhắc nhở và báo cáo'],
+      duoc: 'Nhìn một việc lặp lại là biết cách giao cho AI làm.',
+    },
+  ],
+
+  /* LỘ TRÌNH: mỗi tuần 2 buổi. Lớp 1 tháng học tuần 1 đến 4, lớp 2 tháng học đủ 8 tuần */
   loTrinh: [
     {
-      ten: 'Tư duy và Context Engineering',
-      sanPham: 'Bộ Project Context Template dùng lại được cho mọi dự án',
-      hoc: [
-        'Ranh giới giữa bản thử nhanh và sản phẩm chạy thật',
-        'Cung cấp ngữ cảnh cho AI: codebase, yêu cầu, ràng buộc, ví dụ',
-        'Viết prompt theo đặc tả, theo test và theo ví dụ',
-        'File quy tắc cho dự án: AGENTS.md, .cursorrules, system prompt',
+      ten: 'Làm quen và ra lệnh cho AI',
+      sanPham: 'Bộ câu lệnh mẫu của riêng bạn và trang giới thiệu bản thân',
+      buoi: [
+        { ten: 'AI làm được gì cho bạn', hoc: ['Chọn công cụ hợp việc: ChatGPT, Claude, Gemini', 'Xem mentor làm một trang web ngay tại lớp', 'Tạo tài khoản, sắp xếp chỗ làm việc'] },
+        { ten: 'Ra lệnh sao cho AI hiểu', hoc: ['Công thức: bối cảnh, yêu cầu, giới hạn, ví dụ', 'So sánh câu lệnh mơ hồ và câu lệnh rõ', 'Nhờ AI hỏi ngược lại khi mình nói thiếu'] },
       ],
-      lam: 'Viết bộ quy tắc và ngữ cảnh cho một dự án mẫu, rồi so chất lượng code AI trước và sau.',
+      lam: 'Dùng AI làm trang giới thiệu bản thân, gửi kèm câu lệnh đã dùng.',
     },
     {
-      ten: 'Làm chủ AI coding agent',
-      sanPham: 'Một mini-app xây trọn bằng agent',
-      hoc: [
-        'Chọn công cụ theo việc: Cursor, Claude Code, Windsurf, v0, Bolt, Lovable',
-        'Giao mục tiêu để AI lập kế hoạch, code, test, sửa theo vòng lặp',
-        'Sửa nhiều file cùng lúc mà vẫn kiểm soát được',
-        'MCP: nối AI với database, API và công cụ ngoài',
+      ten: 'Biến ý tưởng thành giao diện',
+      sanPham: 'Một trang web có giao diện hoàn chỉnh',
+      buoi: [
+        { ten: 'Nghĩ rõ trước khi làm', hoc: ['Ai dùng, họ cần làm gì trên trang', 'Vẽ nhanh từng màn hình ra giấy', 'Viết bản mô tả để đưa cho AI'] },
+        { ten: 'Cho AI dựng giao diện', hoc: ['Đưa ảnh tham khảo và mô tả phong cách', 'Sửa màu, chữ, bố cục bằng lời nói', 'Chỉnh để xem đẹp trên điện thoại'] },
       ],
-      lam: 'Dùng agent làm trọn một tính năng, từ mô tả yêu cầu đến code chạy được.',
+      lam: 'Dựng trang cho một cửa hàng hoặc câu lạc bộ bạn biết.',
     },
     {
-      ten: 'Kiến trúc và thiết kế hệ thống',
-      sanPham: 'Tài liệu thiết kế và schema database sẵn sàng để code',
-      hoc: [
-        'Dùng AI để chọn stack, vẽ sơ đồ, phân tích đánh đổi',
-        'Next.js, Supabase/PostgreSQL, TailwindCSS, shadcn/ui',
-        'Thiết kế bảng, quan hệ, migration và dữ liệu mẫu',
-        'Khi nào tin AI, khi nào bắt buộc tự kiểm tra',
+      ten: 'Làm trang web hoạt động',
+      sanPham: 'Một công cụ nhỏ bấm được, dùng được',
+      buoi: [
+        { ten: 'Thêm nút bấm và biểu mẫu', hoc: ['Giao việc cho AI theo từng bước nhỏ', 'Làm form, bộ lọc, phép tính', 'Tự bấm thử từng chức năng'] },
+        { ten: 'Khi AI làm sai', hoc: ['Mô tả lỗi để AI sửa đúng chỗ', 'Quay lại bản chạy được gần nhất', 'Kiểm tra lại thay vì tin ngay'] },
       ],
-      lam: 'Thiết kế đầy đủ kiến trúc và cơ sở dữ liệu cho một sản phẩm SaaS.',
+      lam: 'Làm một công cụ giải quyết việc thật của bạn, ví dụ chia tiền nhóm.',
     },
     {
-      ten: 'Xây web app full-stack và deploy',
-      moc: 'Dự án lớn 1',
-      sanPham: 'Web app đang chạy, có đường link công khai',
-      hoc: [
-        'Giao diện Next.js/React chỉn chu',
-        'API, kết nối và thao tác cơ sở dữ liệu',
-        'Đăng ký, đăng nhập, phân quyền',
-        'Deploy Vercel: biến môi trường, tên miền, CI/CD cơ bản',
+      ten: 'Đưa sản phẩm lên mạng', moc: 'Lớp 1 tháng về đích',
+      sanPham: 'Sản phẩm có đường link gửi được cho mọi người',
+      buoi: [
+        { ten: 'Từ máy mình ra internet', hoc: ['Lưu các phiên bản bằng GitHub', 'Đưa web lên Vercel', 'Cập nhật mà không làm hỏng bản cũ'] },
+        { ten: 'Cho người khác dùng thử', hoc: ['Nhờ 3 người dùng và ghi lại góp ý', 'Sửa theo góp ý cùng AI', 'Trình bày sản phẩm trước lớp'] },
       ],
-      lam: 'Xây trọn một ứng dụng thật, ví dụ nền tảng quản lý công việc hoặc marketplace mini.',
+      lam: 'Gửi link sản phẩm cho người quen và sửa ít nhất 2 góp ý.',
     },
     {
-      ten: 'Đưa AI vào sản phẩm',
-      sanPham: 'Tính năng AI chạy thật trong app của tuần 4',
-      hoc: [
-        'Gọi API của OpenAI, Claude, Gemini',
-        'RAG: cho AI trả lời dựa trên tài liệu riêng',
-        'Embeddings và vector database để tìm theo nghĩa',
-        'Streaming, function calling, structured output',
+      ten: 'Lưu dữ liệu và đăng nhập',
+      sanPham: 'Web có tài khoản và nhớ dữ liệu của từng người',
+      buoi: [
+        { ten: 'Nơi cất dữ liệu', hoc: ['Hiểu bảng dữ liệu như một file Excel', 'Nhờ AI tạo bảng trên Supabase', 'Thêm, sửa, xóa, tìm kiếm'] },
+        { ten: 'Ai được xem gì', hoc: ['Đăng ký, đăng nhập', 'Phân quyền người dùng và quản trị', 'Thử vào nhầm tài khoản để kiểm tra'] },
       ],
-      lam: 'Thêm chatbot hoặc RAG vào ứng dụng đã xây.',
+      lam: 'Thêm đăng nhập và lưu dữ liệu cho sản phẩm của bạn.',
     },
     {
-      ten: 'Kiểm thử, bảo mật, hiệu năng',
-      sanPham: 'App đã kiểm thử, kèm checklist bảo mật',
-      hoc: [
-        'Unit test, integration test, end-to-end với Playwright',
-        'Lỗi hay gặp khi vibe code: lộ API key, SQL injection, phân quyền sai',
-        'Lazy load, cache, tối ưu truy vấn',
-        'Xử lý lỗi, log, theo dõi sản phẩm sau khi lên mạng',
+      ten: 'Gắn AI vào sản phẩm',
+      sanPham: 'Một trợ lý AI chạy ngay trong web của bạn',
+      buoi: [
+        { ten: 'Làm chatbot của riêng bạn', hoc: ['Cho AI trả lời theo tài liệu bạn đưa', 'Đặt giọng điệu và giới hạn trả lời', 'Xử lý khi AI không biết'] },
+        { ten: 'Dùng AI an toàn', hoc: ['Giữ kín khóa API', 'Đặt mức chi tối đa mỗi tháng', 'Không đưa thông tin riêng tư cho AI'] },
       ],
-      lam: 'Tự rà soát bảo mật và viết bộ test cho sản phẩm của mình.',
+      lam: 'Thêm một tính năng AI hữu ích, không chỉ để cho vui.',
     },
     {
-      ten: 'Nhận dự án freelance',
-      sanPham: 'Một case study và bảng báo giá mẫu',
-      hoc: [
-        'Nhận brief, chốt phạm vi, báo giá, xây, bàn giao',
-        'Định giá theo giờ, theo dự án, theo giá trị',
-        'Trao đổi với khách và giữ kỳ vọng đúng mức',
-        'Nơi tìm việc và cách làm portfolio thuyết phục',
+      ten: 'Tự động hóa và kiểm tra',
+      sanPham: 'Một quy trình tự chạy và danh sách kiểm tra trước khi ra mắt',
+      buoi: [
+        { ten: 'Để việc tự chạy', hoc: ['Nối form, bảng tính và tin nhắn', 'Hẹn giờ gửi nhắc nhở, báo cáo', 'Nhận thông báo khi quy trình bị lỗi'] },
+        { ten: 'Kiểm tra trước khi ra mắt', hoc: ['Nhờ AI đóng vai người dùng khó tính', 'Kiểm tra bảo mật cơ bản', 'Tăng tốc độ tải trang'] },
       ],
-      lam: 'Nhận một brief mô phỏng, báo giá và xây MVP trong thời gian giới hạn.',
+      lam: 'Tự động hóa một việc bạn đang làm tay mỗi tuần.',
     },
     {
-      ten: 'Capstone và Demo Day',
-      moc: 'Tốt nghiệp',
-      sanPham: 'Sản phẩm riêng của bạn, kèm landing page ra mắt',
-      hoc: [
-        'Đi trọn đường: ý tưởng, MVP, deploy, landing page',
-        'Hoàn thiện sản phẩm cá nhân tích lũy qua các tuần',
-        'Lên kế hoạch ra mắt',
-        'Trình bày và bảo vệ sản phẩm trước lớp',
+      ten: 'Hoàn thiện và trình bày', moc: 'Lớp 2 tháng về đích',
+      sanPham: 'Sản phẩm hoàn chỉnh của riêng bạn, kèm phần giới thiệu',
+      buoi: [
+        { ten: 'Hoàn thiện sản phẩm', hoc: ['Chọn điều quan trọng nhất để làm nốt', 'Viết trang giới thiệu sản phẩm', 'Mentor góp ý riêng cho từng bạn'] },
+        { ten: 'Ngày trình bày', hoc: ['Kể vấn đề, cách làm và kết quả', 'Chạy thử trực tiếp trước lớp', 'Lên kế hoạch 30 ngày tiếp theo'] },
       ],
-      lam: 'Đưa capstone của mình lên mạng và trình bày ở Demo Day.',
+      lam: 'Trình bày sản phẩm trong 5 phút và trả lời câu hỏi.',
     },
   ],
 
@@ -126,42 +130,42 @@ window.NOI_DUNG = {
      nhom: 'mau' (giao diện mẫu) | 'mentor' | 'hoc-vien' | 'lam-chung'
      Khi có từ 2 nhóm trở lên, trang tự hiện nút lọc. Mẫu để thêm dự án học viên:
      { ten: 'Tên app', nhom: 'hoc-vien', nguoiLam: 'Tên học viên', anh: 'assets/img/ten-anh.webp',
-       moTa: 'Một câu nói app làm gì.' },
+       moTa: 'Một câu nói app làm gì.', mau: '#0D3B4A' },  (mau: màu nền của thẻ)
   */
   duAn: [
     {
-      ten: 'Tour du lịch', nhom: 'mau', nguoiLam: 'Bạn luyện: trang nội dung, đặt chỗ, SEO',
-      anh: 'assets/img/du-lich.webp',
-      moTa: 'Giới thiệu tour, xem lịch trình từng ngày và đặt chỗ.',
+      ten: 'Tour du lịch', nhom: 'mau', nguoiLam: 'Bạn luyện: kể chuyện bằng ảnh, trang nhiều mục',
+      anh: 'assets/img/du-lich.webp', anhDT: 'assets/img/du-lich-dt.webp', mau: '#0D3B4A',
+      moTa: 'Giới thiệu tour, xem lịch trình từng ngày và giữ chỗ.',
     },
     {
-      ten: 'CRM và LMS cho trung tâm ngoại ngữ', nhom: 'mau', nguoiLam: 'Bạn luyện: phân quyền, database, AI chấm bài',
-      anh: 'assets/img/crm-lms.webp',
-      moTa: 'Theo dõi khách từ lúc hỏi đến khi ghi danh, rồi quản lý lớp, bài tập và tiến độ học viên.',
-    },
-    {
-      ten: 'Web bất động sản', nhom: 'mau', nguoiLam: 'Bạn luyện: tìm kiếm, bộ lọc, tải ảnh',
-      anh: 'assets/img/bds.webp',
+      ten: 'Web bất động sản', nhom: 'mau', nguoiLam: 'Bạn luyện: tìm kiếm, bộ lọc, tải ảnh lên',
+      anh: 'assets/img/bds.webp', anhDT: 'assets/img/bds-dt.webp', mau: '#1D3F8F',
       moTa: 'Tìm nhà theo khu vực, khoảng giá và đặt lịch xem.',
     },
     {
-      ten: 'Đặt lịch spa', nhom: 'mau', nguoiLam: 'Bạn luyện: lịch hẹn, email tự động',
-      anh: 'assets/img/spa.webp',
+      ten: 'CRM và LMS trung tâm ngoại ngữ', nhom: 'mau', nguoiLam: 'Bạn luyện: lưu dữ liệu, phân quyền, AI chấm bài',
+      anh: 'assets/img/crm-lms.webp', anhDT: 'assets/img/crm-lms-dt.webp', mau: '#3A2A78',
+      moTa: 'Theo dõi khách từ lúc hỏi đến khi ghi danh, rồi quản lý lớp và bài tập.',
+    },
+    {
+      ten: 'Đặt lịch spa', nhom: 'mau', nguoiLam: 'Bạn luyện: lịch hẹn, tin nhắn tự động',
+      anh: 'assets/img/spa.webp', anhDT: 'assets/img/spa-dt.webp', mau: '#6B332A',
       moTa: 'Khách chọn dịch vụ, chọn giờ trống và nhận nhắc lịch.',
     },
     {
-      ten: 'Gọi món nhà hàng', nhom: 'mau', nguoiLam: 'Bạn luyện: giỏ hàng, cập nhật realtime',
-      anh: 'assets/img/nha-hang.webp',
+      ten: 'Gọi món nhà hàng', nhom: 'mau', nguoiLam: 'Bạn luyện: giỏ hàng, cập nhật tức thì',
+      anh: 'assets/img/nha-hang.webp', mau: '#A3290F',
       moTa: 'Xem thực đơn, gọi món và theo dõi bếp đang làm tới đâu.',
     },
     {
-      ten: 'Cửa hàng nội thất', nhom: 'mau', nguoiLam: 'Bạn luyện: biến thể sản phẩm, thanh toán',
-      anh: 'assets/img/noi-that.webp',
-      moTa: 'Bán hàng online, chọn màu, chọn chất liệu cho từng món.',
+      ten: 'Cửa hàng nội thất', nhom: 'mau', nguoiLam: 'Bạn luyện: trang sản phẩm, đơn hàng',
+      anh: 'assets/img/noi-that.webp', mau: '#37503F',
+      moTa: 'Bán hàng trên mạng, chọn màu và chất liệu cho từng món.',
     },
     {
-      ten: 'Tự động hóa công việc', nhom: 'mau', nguoiLam: 'Bạn luyện: workflow, webhook, AI phân loại',
-      anh: 'assets/img/tu-dong-hoa.webp',
+      ten: 'Tự động hóa công việc', nhom: 'mau', nguoiLam: 'Bạn luyện: nối công cụ, hẹn giờ, AI phân loại',
+      anh: 'assets/img/tu-dong-hoa.webp', anhDT: 'assets/img/tu-dong-hoa-dt.webp', mau: '#22252E',
       moTa: 'Khách điền form, hệ thống tự phân loại, nhắn tin và báo cáo.',
     },
   ],
