@@ -12,6 +12,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;font:400 1.0625rem/1.65 var(--body);color:var(--text);background:var(--white)}
+main{overflow-x:clip}
 img{display:block;max-width:100%}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 ul,ol{padding:0}
@@ -87,6 +88,7 @@ button{cursor:pointer}
 .band ul{display:flex;list-style:none}
 .band li{display:flex;align-items:center;gap:12px;padding:18px 30px;font-weight:700;font-size:1.1rem;white-space:nowrap}
 .band img{width:26px;height:26px;filter:brightness(0);opacity:.85}
+.band img.nen-dac{filter:grayscale(1) contrast(9);mix-blend-mode:multiply}
 .s-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .s-head strong{font:800 1.55rem/1.15 var(--display)}
 .s-head button,.s-foot button{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:500;font-size:.875rem}

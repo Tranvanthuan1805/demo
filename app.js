@@ -8,7 +8,7 @@
   /* ---------- Nội dung ---------- */
   $('#price').textContent = D.hocPhi;
   $('#hoi-phi').href = 'https://zalo.me/' + D.lienHe.zalo;
-  const cn = D.congNghe.map(([t, i]) => `<li><img src="${esc(i)}" alt="" width="26" height="26">${esc(t)}</li>`).join('');
+  const cn = D.congNghe.map(([t, i]) => `<li><img${['TypeScript', 'Next.js', 'PostgreSQL'].includes(t) ? ' class="nen-dac"' : ''} src="${esc(i)}" alt="" width="26" height="26">${esc(t)}</li>`).join('');
   $('#band').innerHTML = `<ul>${cn}</ul><ul aria-hidden="true">${cn}</ul>`;
   $('#tel').textContent = D.lienHe.zaloHienThi;
   $('#tel').href = 'tel:' + D.lienHe.zalo;
